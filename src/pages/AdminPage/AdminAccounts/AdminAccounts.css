@@ -50,5 +50,7 @@
 }
 @media (max-width: 600px) {
   .ac-head, .ac-tools, .ac-row, .ac-edit, .ac-tabs { padding-inline: 12px; }
+  .ac-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; overflow-x: visible; }
+  .ac-tabs button { padding: 10px 4px; font-size: 13px; text-align: center; white-space: nowrap; }
   .ac-tools input, .ac-tools select { width: 100%; }
 }
