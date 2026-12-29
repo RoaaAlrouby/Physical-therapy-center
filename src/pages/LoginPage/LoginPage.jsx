@@ -57,6 +57,16 @@ function LoginPage() {
   return (
     <main className="login-page" dir="rtl">
       <section className="login-card" aria-labelledby="login-title">
+        <button
+          type="button"
+          className="login-close"
+          aria-label="العودة للرئيسية"
+          onClick={() => {
+            window.location.hash = "/";
+          }}
+        >
+          ×
+        </button>
         <div className="login-side">
           <div className="login-brand">
             <img src={logo} alt="مركز التقوى للعلاج الطبيعي والتخسيس" />
