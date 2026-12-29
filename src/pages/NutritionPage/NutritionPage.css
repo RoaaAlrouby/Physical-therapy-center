@@ -1,6 +1,4 @@
-﻿@import "../ReceptionPage/ReceptionPage.css";
-
-/* تنسيقات خاصة بصفحة التغذية */
+@import "../ReceptionPage/ReceptionPage.css";
 .rc-page .rc-hero {
   position: relative;
 }
@@ -39,8 +37,6 @@
 .nutrition-history {
   margin-bottom: 18px;
 }
-
-/* شريط المتابعة */
 .nf-toolbar {
   margin-bottom: 18px;
 }
@@ -113,8 +109,6 @@
   font: inherit;
   cursor: pointer;
 }
-
-/* السجل والملخص */
 .nf-body {
   display: grid;
   grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);

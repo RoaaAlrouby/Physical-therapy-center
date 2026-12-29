@@ -3,7 +3,7 @@ import { supabase } from "../utils/supabase-js";
 import ConfirmModal from "./ConfirmModal.jsx";
 
 const BUCKET = "patient-reports";
-const MAX_SIZE = 10 * 1024 * 1024; // ١٠ ميجا
+const MAX_SIZE = 10 * 1024 * 1024;
 
 const FileIcon = () => (
   <svg className="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -15,8 +15,6 @@ export default function DoctorReports({ patient, reports, onChange }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(null);
-
-  // بنقرأ أحدث قايمة علشان منمسحش تقرير اترفع من مكان تاني
   const saveList = async (change) => {
     const fresh = await supabase.from("patients")
       .select("reports").eq("id", patient.id).single();
@@ -83,7 +81,6 @@ export default function DoctorReports({ patient, reports, onChange }) {
     setBusy(true);
     setError("");
     try {
-      // اسم الملف في التخزين لازم يكون إنجليزي، والاسم الأصلي بنحفظه للعرض
       const ext = file.name.split(".").pop().replace(/[^a-z0-9]/gi, "");
       const path = `${patient.id}/${Date.now()}.${ext}`;
       const stored = await supabase.storage.from(BUCKET).upload(path, file);
@@ -98,7 +95,6 @@ export default function DoctorReports({ patient, reports, onChange }) {
   };
 
   const open = async (path) => {
-    // التاب بيتفتح الأول علشان المتصفح ميمنعوش
     const tab = window.open("", "_blank");
     const { data, error: failed } = await supabase.storage
       .from(BUCKET).createSignedUrl(path, 300);

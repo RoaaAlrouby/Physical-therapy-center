@@ -1,6 +1,4 @@
-// السبت والاتنين والأربع (getDay: الأحد = 0)
 export const CLINIC_DAYS = [6, 1, 3];
-// الأحد والتلات والجمعة: اليوم اللي قبل أيام الجلسات
 export const REMINDER_DAYS = [0, 2, 5];
 
 const startOfDay = (value) => {
@@ -14,8 +12,6 @@ export const addDays = (date, n) => {
   d.setDate(d.getDate() + n);
   return d;
 };
-
-// بيجهز لكل مريض: عدد جلساته، وأيام حضوره
 export function buildCases(patients, sessions) {
   const byPatient = new Map();
   [...sessions]
@@ -39,8 +35,6 @@ export function buildCases(patients, sessions) {
 }
 
 export const remaining = (c) => Math.max(c.total - c.days.length, 0);
-
-// غاب يوم date: كان مسجل قبلها، ولسه عليه جلسات، ومجاش
 export const absentOn = (c, date) => {
   const time = startOfDay(date).getTime();
   return (
@@ -49,20 +43,14 @@ export const absentOn = (c, date) => {
     !c.days.includes(time)
   );
 };
-
-// أيام الجلسات اللي فاتت (من غير النهارده) خلال آخر ٣٠ يوم
 export const pastClinicDays = (today = new Date()) =>
   Array.from({ length: 30 }, (_, i) => addDays(today, -(i + 1))).filter((d) =>
     CLINIC_DAYS.includes(d.getDay()),
   );
-
-// أيام التذكير الجاية (الجمعة والثلاثاء والأحد) خلال ٣٠ يوم قدام
 export const upcomingReminderDays = (today = new Date()) =>
   Array.from({ length: 30 }, (_, i) => addDays(today, i)).filter((d) =>
     REMINDER_DAYS.includes(d.getDay()),
   );
-
-// أيام الجلسات بين تاريخين من الأحدث إلى الأقدم (بدون تعديل منطق الغياب الأساسي)
 export const clinicDaysInRange = (fromDate, toDate, today = new Date()) => {
   if (!fromDate && !toDate) return pastClinicDays(today);
   const yesterday = addDays(today, -1);

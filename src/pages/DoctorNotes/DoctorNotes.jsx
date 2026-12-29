@@ -39,8 +39,6 @@ export default function DoctorNotes({ patient, person }) {
   const patientId = patient?.id;
   const { name, phone } = person;
   const personKey = patientId ? `p-${patientId}` : `n-${name}|${phone}`;
-
-  // تحديد هل الملاحظة دي تخص الدكتور الحالي (سواء من صفحة المتابعة أو من صفحة الدكتور)
   const canManage = (n) => {
     if (!currentUser) return false;
     if (n.table !== "doctor_notes" && n.table !== "follow_up_sessions") {
@@ -53,8 +51,6 @@ export default function DoctorNotes({ patient, person }) {
         isSameDoctor(n.doctorName, currentUser.fullName),
     );
   };
-
-  // بيجمع الملاحظات من كل الأماكن ويرتبها من الأقدم للأحدث
   const load = useCallback(async () => {
     const none = Promise.resolve({ data: [] });
     const [authRes, exam, sessions, nutrition, added] = await Promise.all([
@@ -125,8 +121,6 @@ export default function DoctorNotes({ patient, person }) {
   useEffect(() => {
     load();
   }, [load]);
-
-  // بينفذ الحفظ ويتأكد إن فيه صف اتغير فعلا
   const run = async (request) => {
     setBusy(true);
     setError("");
@@ -174,7 +168,6 @@ export default function DoctorNotes({ patient, person }) {
       setError("غير مسموح لك بمسح ملاحظة دكتور آخر");
       return;
     }
-    // الملاحظة المضافة تتمسح، وغير كده نفضي خانة الملاحظة بس والزيارة تفضل
     run(
       n.table === "doctor_notes"
         ? supabase.from(n.table).delete().eq("id", n.id)

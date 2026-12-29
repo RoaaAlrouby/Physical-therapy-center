@@ -57,8 +57,6 @@
   justify-items: center;
   gap: 12px;
 }
-
-/* فلاتر البحث عن الغياب */
 .as-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -141,8 +139,6 @@
   font-style: normal;
   font-size: 15px;
 }
-
-/* Modal الكالندر الكبير في منتصف الشاشة */
 .as-calendar-modal {
   width: min(420px, 100%);
 }
@@ -256,8 +252,6 @@
   border-color: #176c5c;
   background: #eef5f1;
 }
-
-/* القائمة المنسدلة المزودة ببحث داخلي */
 .as-combo {
   position: relative;
 }
@@ -501,8 +495,6 @@
   border-color: #dce7df;
   background: #f1f7f3;
 }
-
-/* Modals (تفاصيل المريض + اتصال/واتساب) */
 .as-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -643,8 +635,6 @@
   width: 100%;
   margin-top: 16px;
 }
-
-/* Pagination */
 .as-pagination {
   display: flex;
   flex-wrap: wrap;

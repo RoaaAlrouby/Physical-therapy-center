@@ -20,8 +20,6 @@ const DETAILS = [
   ["session_type", "نوع الجلسة"],
   ["diet_system", "نظام المتابعة"],
 ];
-
-// visits جاية من الأقدم للأحدث
 export default function NutritionRecord({ visits }) {
   const [hovered, setHovered] = useState(null);
   const newestFirst = [...visits].reverse();
@@ -30,7 +28,6 @@ export default function NutritionRecord({ visits }) {
   const min = Math.min(...weights);
   const range = Math.max(...weights) - min || 1;
   const change = Math.round((weights.at(-1) - weights[0]) * 10) / 10;
-  // الأقدم على اليمين
   const points = weights.map((w, i) => [
     weights.length > 1 ? 230 - (i * 220) / (weights.length - 1) : 120,
     85 - ((w - min) / range) * 65,
@@ -124,7 +121,6 @@ export default function NutritionRecord({ visits }) {
                 onBlur={() => setHovered(null)}
                 style={{ cursor: "pointer", outline: "none" }}
               >
-                {/* مساحة أكبر علشان الهافر واللمس */}
                 <circle cx={x} cy={y} r="11" fill="transparent" />
                 <circle
                   cx={x}

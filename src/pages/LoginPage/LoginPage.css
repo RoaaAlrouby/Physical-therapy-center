@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
 
 .login-page {
   width: 100%;
@@ -253,8 +253,6 @@
     padding: 30px 20px;
   }
 }
-
-/* زرار دخول الفريق في فوتر صفحة الهبوط */
 .landing .footer-actions {
   justify-self: end;
   display: flex;

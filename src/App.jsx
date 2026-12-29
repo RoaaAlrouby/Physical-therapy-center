@@ -60,7 +60,6 @@ function App() {
   }
 
   if (loading) return null
-  // The public landing page is always the default entry point.
   if (route === '' || route === '#/' || route === '#home') {
     return <LandingPage onLogin={async () => {
       if (session) await logout()

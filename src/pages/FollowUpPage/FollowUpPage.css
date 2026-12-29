@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
 
 .fu-page {
   width: 100%;
@@ -35,7 +35,7 @@
   cursor: default;
 }
 .fu-wrap {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 36px));
   min-width: 0;
   margin: 0 auto;
 }
@@ -240,9 +240,18 @@
   gap: 22px;
   align-items: start;
 }
+.fu-layout > *,
+.fu-groups > *,
+.fu-card,
+.fu-group,
+.fu-beds,
+.fu-seat-row {
+  min-width: 0;
+  max-width: 100%;
+}
 .fu-groups {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin-top: 22px;
   align-items: start;
@@ -481,17 +490,45 @@
 
 @media (max-width: 900px) {
   .fu-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
   .fu-wrap {
     width: 100%;
-    padding-inline: 16px;
+    padding-inline: 12px;
   }
   .fu-stats,
   .fu-groups {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fu-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .fu-stat {
+    padding: 14px;
+  }
+  .fu-stat p {
+    white-space: normal;
+  }
+  .fu-group-head {
+    padding: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .fu-beds {
+    padding: 8px;
+  }
+  .fu-page .fu-seat-row .fu-bed {
+    min-height: 54px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .fu-delete {
+    width: 34px;
+    height: 34px;
+    margin-inline-end: 4px;
   }
   .fu-hero {
     width: 100%;
@@ -549,8 +586,6 @@
   padding: 12px;
   color: #71847c;
 }
-
-/* السراير والكراسي */
 .fu-page .fu-group h3 {
   display: flex;
   align-items: center;
@@ -612,8 +647,6 @@
     grid-template-columns: 1fr;
   }
 }
-
-/* أيقونة المسح جوه كارت السرير */
 .fu-seat-row {
   display: flex;
   align-items: center;
@@ -645,8 +678,6 @@
 .fu-delete:disabled {
   opacity: 0.3;
 }
-
-/* من غير دايرة الاختيار */
 .fu-form .fu-seat label {
   position: relative;
 }
@@ -660,8 +691,6 @@
   outline: 2px solid #176c5c;
   outline-offset: 2px;
 }
-
-/* مودل المسح */
 .fu-modal {
   width: min(360px, calc(100% - 32px));
   padding: 24px;

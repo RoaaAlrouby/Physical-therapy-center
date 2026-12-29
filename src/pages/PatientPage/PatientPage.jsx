@@ -56,8 +56,6 @@ const initialForm = {
   sessions_count: "",
   electrical_stimulation: "",
 };
-
-// صور الهاتف الملتقطة بالكاميرا قد تكون أكبر من حد الرفع في Storage.
 const prepareReportFile = (file) => {
   if (!file.type.startsWith("image/") || file.size <= 4 * 1024 * 1024) return Promise.resolve(file);
   return new Promise((resolve) => {
@@ -186,7 +184,6 @@ function PatientPage({ onLogout, onBack }) {
   };
 
   const save = async () => {
-    // احسب عدد الكشوفات المسجلة اليوم قبل إضافة هذا المريض.
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
     const tomorrowStart = new Date(todayStart);

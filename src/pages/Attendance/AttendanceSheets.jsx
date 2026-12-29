@@ -20,8 +20,6 @@ const PAGE_SIZE_OPTIONS = [
 ];
 
 const num = (v) => Number(v || 0).toLocaleString("ar-EG");
-
-// Supabase بيرجع ١٠٠٠ صف بس في المرة
 const fetchAll = async (table, columns) => {
   const rows = [];
   for (let from = 0; ; from += 1000) {
@@ -52,8 +50,6 @@ const formatLabel = (date) =>
     day: "numeric",
     month: "long",
   });
-
-// ملف بيفتح في Excel
 const downloadCsv = (fileName, headers, mapRow, rows) => {
   const cell = (v) => {
     let text = String(v ?? "");
@@ -84,8 +80,6 @@ const DAY_SEARCH_ALIASES = {
   5: "جمعة جمعه",
   6: "سبت",
 };
-
-// Dropdown مزودة ببحث داخلي لأي قائمة في شيت الحضور
 function SearchableSelect({
   options,
   value,
@@ -115,7 +109,6 @@ function SearchableSelect({
     const rawQ = query.trim().toLowerCase();
     if (!nq && !rawQ) return options;
     return options.filter((opt) => {
-      // لو searchText متحدد نبحث فيه بس (مثلاً باليوم فقط بدون التاريخ)
       const targetText =
         opt.searchText !== undefined ? opt.searchText : opt.label;
       const matchArabic = nq && normalizeArabic(targetText).includes(nq);

@@ -1,11 +1,8 @@
-// أدوات توحيد ومطابقة النصوص العربية (الأسماء، الأماكن، الشكاوى، وأسماء الدكاترة)
 
 const TASHKEEL_RE = /[\u064B-\u065F\u0670\u0640]/g;
 const NON_WORD_RE = /[^\u0600-\u06FFa-z0-9\s]/gi;
 const DOCTOR_PREFIX_RE =
   /^(?:ا\s*د|أ\s*د|دكتور|دكتوره|استاذ\s*دكتور|استشاري|اخصائي|استاذ|د|dr|prof)\.?\s*/i;
-
-// أزواج أسماء عربية شائعة قريبة في الحروف لكنها أسماء مختلفة تمامًا
 const DISTINCT_NAME_PAIRS = new Set([
   "محمد|محمود",
   "حسن|حسين",
@@ -55,16 +52,11 @@ export const normalizeDoctorName = (value = "") => {
     .replace(/[/\\\-_:,.()]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-
-  // إزالة الألقاب مثل: د. / د/ / دكتور / أ.د / Dr.
   let previous;
   do {
     previous = text;
     text = text.replace(DOCTOR_PREFIX_RE, "").trim();
   } while (text !== previous);
-
-  // توحيد المسافات في الأسماء المركبة: عبد الله -> عبدالله، ابو بكر -> ابوبكر
-  // (ملاحظة: \b في JS لا يدعم الحروف العربية، لذلك نستخدم (^|\s))
   text = text
     .replace(/(^|\s)عبد\s+/g, "$1عبد")
     .replace(/(^|\s)ابو\s+/g, "$1ابو")
@@ -98,16 +90,11 @@ export const similarity = (a, b) => {
   const maxLen = Math.max(a.length, b.length);
   return 1 - editDistance(a, b) / maxLen;
 };
-
-// التحقق من إن اسم الدكتور ثنائي على الأقل (بعد حذف الألقاب)
 export const hasTwoWordsDoctor = (value = "") => {
   const normalized = normalizeDoctorName(value);
   if (!normalized) return false;
   return normalized.split(" ").filter(Boolean).length >= 2;
 };
-
-// مطابقة اسمين دكتور (بعد حذف الألقاب وتوحيد الحروف والتسامح مع خطأ إملائي بسيط)
-// لو اسم ثنائي ("احمد محمد") واسم ثلاثي ("احمد محمد محمود") بيتعتبروا نفس الشخص
 export const isSameDoctor = (a, b) => {
   const na = normalizeDoctorName(a);
   const nb = normalizeDoctorName(b);
@@ -118,9 +105,7 @@ export const isSameDoctor = (a, b) => {
   const tb = nb.split(" ").filter(Boolean);
 
   if (ta.length !== tb.length) {
-    // في حالة دمج كلمتين عن طريق الخطأ (مثلاً "أحمدعلى" vs "أحمد على")
     if (na.replace(/\s/g, "") === nb.replace(/\s/g, "")) return true;
-    // لو الاتنين ثنائي على الأقل، نطابق أول كلمتين/أقصر طول مشترك (مثلاً: احمد محمد == احمد محمد محمود)
     const minLen = Math.min(ta.length, tb.length);
     if (minLen < 2) return false;
     return isTokenSequenceMatch(ta.slice(0, minLen), tb.slice(0, minLen));
@@ -138,9 +123,7 @@ const isTokenSequenceMatch = (ta, tb) => {
     if (isDistinctPair(wa, wb)) return false;
     const dist = editDistance(wa, wb);
     const maxLen = Math.max(wa.length, wb.length);
-    // الأسماء القصيرة (أقل من 4 حروف) لازم تتطابق تمامًا
     if (maxLen < 4) return false;
-    // نسمح بخطأ إملائي واحد فقط في الكلمة الواحدة الطويلة (5 حروف فأكثر)
     if (dist > 1 || maxLen < 5) return false;
     totalEdits += dist;
   }
@@ -149,13 +132,9 @@ const isTokenSequenceMatch = (ta, tb) => {
   const sb = tb.join(" ");
   return totalEdits <= 1 && similarity(sa, sb) >= 0.85;
 };
-
-// إيجاد أقرب تطابق لاسم دكتور من قائمة أسماء موجودة مسبقًا
 export const findMatchingDoctor = (input, existingNames = []) => {
   const normalized = normalizeDoctorName(input);
   if (!normalized) return null;
-
-  // أولوية للتطابق التام بعد التوحيد
   for (const name of existingNames) {
     if (normalizeDoctorName(name) === normalized) return name;
   }
@@ -172,8 +151,6 @@ export const findMatchingDoctor = (input, existingNames = []) => {
   }
   return best;
 };
-
-// اقتراحات ذكية أثناء الكتابة (بتتطابق مع الألقاب والأخطاء البسيطة)
 export const suggestDoctors = (query, existingNames = [], limit = 6) => {
   const unique = [];
   for (const name of existingNames) {

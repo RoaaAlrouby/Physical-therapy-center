@@ -44,7 +44,6 @@ export default function AdminAccounts({ profiles, nurses, onSaveUser, onReload, 
   };
 
   const toggle = async (account) => {
-    // منع الأدمن إنه يوقف حسابه هو بالغلط
     const { data } = await supabase.auth.getUser();
     if (account.id === data?.user?.id) {
       onMessage("مينفعش توقف حسابك اللي داخل بيه");

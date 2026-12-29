@@ -23,8 +23,6 @@ const Icon = ({ name }) => (
     <path d={ICONS[name]} />
   </svg>
 );
-
-// تصدير Excel CSV
 const exportCsv = (column, rows) => {
   const cell = (v) => {
     let text = String(v);
@@ -44,8 +42,6 @@ const exportCsv = (column, rows) => {
   link.click();
   URL.revokeObjectURL(url);
 };
-
-// كارت Bar Chart أفقي لكل فئة (الصف: الترتيب | الاسم | الشريط | العدد) مع بحث وPagination وتصدير
 function BarCategoryCard({ title, subtitle, badge, column, items }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
@@ -170,8 +166,6 @@ function BarCategoryCard({ title, subtitle, badge, column, items }) {
     </section>
   );
 }
-
-// رسم بياني لتدفق المرضى عبر الوقت (مع زر تراكمي / يومي + Tooltip)
 function PatientsTimelineChart({ patients }) {
   const [cumulative, setCumulative] = useState(false);
   const [hovered, setHovered] = useState(null);
@@ -437,8 +431,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
   const [toDate, setToDate] = useState("");
   const [activeDateModal, setActiveDateModal] = useState(null);
   const [today] = useState(() => new Date());
-
-  // تصفية المرضى حسب الفلاتر المختارة
   const filteredPatients = useMemo(() => {
     const cutoff =
       periodFilter === "7"
@@ -483,8 +475,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
       ).length,
     [filteredPatients],
   );
-
-  // كل التمريض المسجلين يظهروا حتى لو لسه صفر
   const nursingItems = useMemo(() => {
     const counts = new Map(nurses.map((n) => [n.name.trim(), 0]));
     filteredPatients.forEach((p) => {
@@ -524,7 +514,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
 
   return (
     <div className="db">
-      {/* شريط الفلاتر التفاعلي */}
       <section className="db-card db-toolbar" aria-label="تصفية الإحصائيات">
         <label className="db-select-field">
           <span>الجنس</span>
@@ -601,8 +590,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
           يعرض {num(filteredPatients.length)} من {num(patients.length)} حالة
         </span>
       </section>
-
-      {/* شريط المؤشرات الرئيسية (KPIs) */}
       <section className="db-kpis">
         <article className="db-card db-kpi">
           <div className="db-kpi-body">
@@ -635,8 +622,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
           </i>
         </article>
       </section>
-
-      {/* صف الرسوم البيانية: تدفق المرضى + توزيع الجنس */}
       <div className="db-charts-row">
         <PatientsTimelineChart patients={filteredPatients} />
 
@@ -693,8 +678,6 @@ export default function AdminStats({ patients, nurses, ranked }) {
           </ul>
         </section>
       </div>
-
-      {/* شبكة التصنيفات الأربعة بنظام Bar Charts أفقية */}
       <div className="db-bars-grid">
         <BarCategoryCard
           title="الأطباء الأكثر إحالة"

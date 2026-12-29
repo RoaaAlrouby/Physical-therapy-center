@@ -4,7 +4,7 @@ import "./FollowUpPage.css";
 import ReceptionHeader from "../ReceptionPage/ReceptionHeaderFixed.jsx";
 import SearchableDoctorSelect from "../SearchableDoctorSelect.jsx";
 
-const BED_TIME = 60000; // مدة تجريبية (دقيقة واحدة) — عدّليها لمدة الجلسة الفعلية بالملي ثانية
+const BED_TIME = 60000;
 const GROUPS = [
   {
     key: "bed-women",
@@ -56,8 +56,6 @@ const formatTime = (value) =>
     minute: "2-digit",
   });
 
-// بيحسب لكل متابعة: أنهي سرير أو كرسي، وهتدخل امتى، وهتطلع امتى
-// نسخة احتياطية على الجهاز لو الحفظ في قاعدة البيانات فشل
 const readLocalSeats = () => {
   try {
     return JSON.parse(localStorage.getItem("seatCounts")) || {};
@@ -162,9 +160,7 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
       });
   }, []);
 
-  // متابعات النهارده بس، بترتيب التسجيل
   const loadQueue = useCallback(async () => {
-    // عدد السراير والكراسي المتسجل
     const seats = await supabase.from("center_seats").select("key, total");
     const storedCounts =
       seats.error || !seats.data?.length
@@ -201,7 +197,6 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
         .filter((r) => byId.has(r.patient_id))
         .map((r) => ({ ...r, patient: byId.get(r.patient_id) })),
     );
-    // حساب إجمالي الجلسات المتبقية لكل حالات المركز (مش فقط اللي على السراير الآن)
     const [allPatientsRes, allSessionsRes] = await Promise.all([
       supabase.from("patients").select("id, sessions_count"),
       supabase
@@ -303,7 +298,6 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
     setRemoving(null);
     setAdding(key);
     const total = Math.max(1, Number(counts[key] || 0) + step);
-    // حدّث الشاشة فورًا، ثم احفظ القيمة في Supabase.
     setCounts((current) => ({ ...current, [key]: total }));
     const { error } = await supabase
       .from("center_seats")
@@ -336,7 +330,6 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
     setSaving(true);
     setMessage("");
     try {
-      // كل جلسات المريض مش بتاعت النهارده بس
       const { data: previous, error: previousError } = await supabase
         .from("follow_up_sessions")
         .select("total_sessions, created_at")
@@ -372,7 +365,6 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
       let { error } = await supabase
         .from("follow_up_sessions")
         .insert({ ...row, doctor_name: doctorName });
-      // يسمح بتسجيل الجلسة في النسخ القديمة إلى أن يتم تشغيل migration قاعدة البيانات.
       if (
         error?.message.includes("doctor_name") &&
         error?.message.includes("schema cache")

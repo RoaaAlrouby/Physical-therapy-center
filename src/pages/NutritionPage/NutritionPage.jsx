@@ -69,8 +69,6 @@ const DIET_SYSTEMS = [
   "تثبيت الوزن",
   "أخرى",
 ];
-
-// مفتاح بيميز كل حالة عن التانية (مع تجاهل الهمزات والمسافات الزيادة)
 const caseKey = (item) => nutritionCaseKey(item);
 const isOther = (value) => normalizeArabic(value) === normalizeArabic("أخرى");
 const matchOption = (list, value) =>
@@ -110,17 +108,13 @@ function NutritionPage({ onBack, onLogout }) {
     setSelected("");
     setMode(next);
   };
-
-  // من الأقدم للأحدث
   const searchHistory = async (term = searchTerm.trim()) => {
     const id = ++requestId.current;
     resetForm();
     setLastTerm(term);
-    // الرموز دي بتبوظ فلتر or في Supabase
     const safeTerm = term.replace(/[,()%]/g, "");
     const rows = [];
     let loadError = null;
-    // Supabase بيرجع ١٠٠٠ صف بس في المرة
     for (let from = 0; ; from += 1000) {
       let request = supabase.from("nutrition_visits").select("*");
       if (safeTerm)
@@ -130,7 +124,6 @@ function NutritionPage({ onBack, onLogout }) {
       const page = await request
         .order("created_at", { ascending: true })
         .range(from, from + 999);
-      // لو كتبتي حرف جديد قبل ما الرد ده يوصل، نتجاهله
       if (id !== requestId.current) return;
       loadError = page.error;
       rows.push(...(page.data || []));
@@ -139,25 +132,18 @@ function NutritionPage({ onBack, onLogout }) {
     setSearchError(loadError?.message || "");
     setHistory(rows);
   };
-
-  // البحث بيشتغل لوحده مع الكتابة
   useEffect(() => {
     const timer = setTimeout(() => searchHistory(searchTerm.trim()), 250);
     return () => clearTimeout(timer);
   }, [searchTerm]);
-
-  // نتيجة واحدة لكل حالة
   const cases = [
     ...new Map(history.map((item) => [caseKey(item), item])).entries(),
   ];
-  // لو البحث رجع حالة واحدة بتتختار لوحدها
   const activeKey =
     selected || (searchTerm.trim() && cases.length === 1 ? cases[0][0] : "");
-  // زيارات الحالة المختارة بس
   const visits = history.filter((item) => caseKey(item) === activeKey);
 
   const startFollowUp = () => {
-    // آخر قيمة متسجلة لكل خانة ثابتة، والوزن والمحيطات والملاحظات بيتكتبوا من جديد
     const newestFirst = [...visits].reverse();
     const latest = newestFirst[0];
     const last = (key) => newestFirst.find((item) => item[key])?.[key] || "";
@@ -230,7 +216,6 @@ function NutritionPage({ onBack, onLogout }) {
       return;
     }
     if (mode === "follow") {
-      // الجدول يتحدث على طول بعد الحفظ
       setSelected(caseKey(form));
       await searchHistory(lastTerm);
       setNotice("تم حفظ المتابعة بنجاح");

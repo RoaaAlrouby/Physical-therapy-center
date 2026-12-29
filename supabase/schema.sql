@@ -1,4 +1,3 @@
--- Run this file once in Supabase SQL Editor.
 
 do $$
 begin
@@ -51,8 +50,6 @@ create policy "authenticated users can manage nutrition visits" on public.nutrit
 alter table public.follow_up_sessions enable row level security;
 create policy "authenticated users can manage follow ups" on public.follow_up_sessions for all to authenticated using (true) with check (true);
 create index profiles_role_idx on public.profiles (role);
-
--- إعدادات عدد السراير والكراسي في صفحة المتابعة
 create table if not exists public.center_seats (
   key text primary key,
   total integer not null default 1 check (total >= 1)
@@ -130,11 +127,6 @@ create policy "admins can update patients"
   to authenticated
   using (public.current_user_role() = 'admin')
   with check (public.current_user_role() = 'admin');
-
--- After creating the first user in Authentication, promote it once:
--- update public.profiles set role = 'admin' where email = 'admin@admin.com';
-
--- Run this separately if the patients table already exists:
 alter table public.patients add column if not exists doctor_name text;
 alter table public.follow_up_sessions add column if not exists doctor_name text;
 alter table public.patients add column if not exists nursing_name text;

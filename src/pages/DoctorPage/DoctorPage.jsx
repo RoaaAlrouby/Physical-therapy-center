@@ -23,8 +23,6 @@ const Icon = ({ name }) => (
     <path d={PATHS[name]} />
   </svg>
 );
-
-// التقارير ممكن تكون نص JSON أو array
 const parseReports = (value) => {
   if (!value) return [];
   try {
@@ -67,7 +65,6 @@ function DoctorPage({ onLogout }) {
         .or(filter)
         .order("created_at", { ascending: false }),
     ]);
-    // نتجاهل الرد القديم
     if (id !== searchId.current) return;
     setPatients(main.data || []);
     setNutritionPatients([
@@ -82,8 +79,6 @@ function DoctorPage({ onLogout }) {
     const timer = setTimeout(() => search(query), 250);
     return () => clearTimeout(timer);
   }, [query]);
-
-  // بيانات الجلسات لأي مريض
   const loadSessions = (patientId) =>
     supabase
       .from("follow_up_sessions")
@@ -121,7 +116,6 @@ function DoctorPage({ onLogout }) {
         )
         .eq("phone", person.phone)
         .order("created_at", { ascending: true }),
-      // علشان ملاحظات ملفه التاني تظهر كمان (مع تجاهل اختلاف الهمزات والمسافات)
       supabase.from("patients").select("*").eq("phone", person.phone),
     ]);
     if (id !== chooseId.current) return;

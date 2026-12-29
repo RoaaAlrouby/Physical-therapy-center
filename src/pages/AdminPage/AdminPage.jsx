@@ -9,8 +9,6 @@ import "./AdminPage.css";
 import logo from "../../assets/image.png";
 import AdminStats from "./AdminStats.jsx";
 import AdminAccounts from "./AdminAccounts/AdminAccounts.jsx";
-
-// Supabase بيرجع ١٠٠٠ صف بس في المرة
 const fetchPatients = async () => {
   const data = [];
   for (let from = 0; ; from += 1000) {
@@ -26,8 +24,6 @@ const fetchPatients = async () => {
 };
 
 const normalize = (v = "") => normalizeArabic(v);
-
-// دمج الأسماء المتشابهة إملائيًا (وخصوصًا الدكاترة المحولين) واختيار أكثر صيغة تكرارًا للعرض
 const ranked = (rows, key) => {
   const isDoctor = key === "doctor_name";
   const groups = [];
@@ -53,7 +49,6 @@ const ranked = (rows, key) => {
 
   return groups
     .map((group) => {
-      // اختيار أكثر كتابة تكرارًا (وعند التساوي نفضّل اللي فيها "د." أو الأطول والأوضح)
       const [label] = [...group.variants.entries()].sort((a, b) => {
         if (b[1] !== a[1]) return b[1] - a[1];
         const aHasTitle = /^\s*(?:أ\s*\.?\s*د|ا\s*\.?\s*د|د\.?|دكتور)/.test(a[0]) ? 1 : 0;
@@ -272,7 +267,6 @@ function AdminPage({ onLogout }) {
     if (saving) return;
     setMessage("");
     setError("");
-    // التمريض اسم بس، من غير إيميل ولا باسورد
     if (form.role === "nurse") {
       const name = form.full_name.trim();
       if (!name) return;
@@ -338,7 +332,6 @@ function AdminPage({ onLogout }) {
     }
     setMessage(`تم إنشاء الحساب بالبريد ${email}`);
     if (form.role === "doctor") {
-      // مزامنة حالة دكتور المتابعة في Supabase عشان تظهر على كل الأجهزة
       await supabase
         .from("profiles")
         .update({ is_follow_up: form.followUpDoctor })

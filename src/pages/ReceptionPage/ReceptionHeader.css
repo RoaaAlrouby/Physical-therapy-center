@@ -16,8 +16,6 @@ header.rh-top .rc-menu-btn {
     margin: 0;
     padding: 12px 16px;
   }
-
-  /* اللوجو والاسم أقصى اليمين */
   header.rh-top .rc-brand {
     grid-column: 1;
     grid-row: 1;
@@ -58,13 +56,9 @@ header.rh-top .rc-menu-btn {
     margin: 0;
     padding: 0;
   }
-
-  /* الروابط فوق */
   header.rh-top.menu-open nav {
     grid-row: 2;
   }
-
-  /* تسجيل الخروج تحتها */
   header.rh-top.menu-open .rc-actions {
     grid-row: 3;
     padding-top: 8px;

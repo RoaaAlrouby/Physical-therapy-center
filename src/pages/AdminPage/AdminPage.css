@@ -484,8 +484,6 @@
 .ad-page .ad-actions.editing button::after {
   content: none;
 }
-
-/* رسمة هيدر الإحصائيات */
 .ad-hero.has-chart::after {
   display: none;
 }
@@ -502,8 +500,6 @@
     display: none;
   }
 }
-
-/* الهيدر على اليمين في الشاشات الكبيرة */
 @media (min-width: 901px) {
   .ad-page {
     padding-right: 250px;
@@ -568,8 +564,6 @@
     color: #163a30;
   }
 }
-
-/* Responsive tuning: keep the desktop composition unchanged. */
 @media (max-width: 768px) {
   .ad-wrap {
     width: min(100%, calc(100% - 32px));
@@ -668,8 +662,6 @@
     padding-inline: 8px;
   }
 }
-
-/* المحتوى ياخد عرض الشاشة والمسافات أقل */
 @media (min-width: 901px) {
   .ad-page {
     padding-bottom: 20px;
@@ -693,8 +685,6 @@
     gap: 14px;
   }
 }
-
-/* تكبير المحتوى على الشاشات العريضة جدًا */
 @media (min-width: 1800px) {
   .ad-page > .ad-wrap {
     zoom: 1.25;
@@ -705,8 +695,6 @@
     zoom: 1.5;
   }
 }
-
-/* هيدر الموبايل */
 .ad-page .ad-menu-btn {
   display: none;
 }
