@@ -1,0 +1,282 @@
+﻿@import "../ReceptionPage/ReceptionPage.css";
+
+/* تنسيقات خاصة بصفحة التغذية */
+.rc-page .rc-hero {
+  position: relative;
+}
+
+.rc-page .rc-hero button.nf-close {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #163a30;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nutrition-modes {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.nutrition-history {
+  margin-bottom: 18px;
+}
+
+/* شريط المتابعة */
+.nf-toolbar {
+  margin-bottom: 18px;
+}
+
+.nf-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8efea;
+}
+
+.nf-top .nutrition-modes {
+  margin: 0;
+}
+
+.nf-top .rc-submit {
+  width: auto;
+  margin: 0;
+}
+
+.nf-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.nf-fields label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.nf-fields input,
+.nf-fields select {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid #dce7df;
+  border-radius: 14px;
+  background: #f8fbf9;
+  font: inherit;
+}
+
+.nutrition-results {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nutrition-results button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e1e9e5;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f4636;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* السجل والملخص */
+.nf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.nf-card {
+  min-width: 0;
+  border: 1px solid #e1e9e5;
+  border-radius: 20px;
+  background: #fff;
+  color: #163a30;
+}
+
+.nf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+}
+
+.nf-head h2,
+.nf-head p {
+  margin: 0;
+}
+
+.nf-head p {
+  color: #6d817a;
+  font-size: 0.9rem;
+}
+
+.nf-pill {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e8f3ed;
+  color: #176c5c;
+  font-weight: 700;
+}
+
+.nf-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nf-card th,
+.nf-card td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf2ee;
+  text-align: center;
+}
+
+.nf-card th {
+  background: #f3f8f5;
+  color: #5f736c;
+  font-size: 0.9rem;
+}
+
+.nf-card th small {
+  display: block;
+  font-weight: 400;
+}
+
+.nf-card th:first-child,
+.nf-card td:first-child {
+  text-align: right;
+  font-weight: 700;
+}
+
+.nf-weight {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: #e8f3ed;
+  color: #176c5c;
+  font-weight: 700;
+}
+
+.nf-summary {
+  padding-bottom: 16px;
+}
+
+.nf-chart {
+  margin: 0 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f3f8f5;
+}
+
+.nf-chart span {
+  color: #6d817a;
+}
+
+.nf-chart strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.nf-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nf-diff {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 16px 0;
+  color: #6d817a;
+}
+
+.nf-diff b {
+  color: #163a30;
+}
+
+@media (max-width: 900px) {
+  .nf-body,
+  .nf-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .nf-top .rc-submit {
+    width: 100%;
+  }
+
+  .nf-card table,
+  .nf-card tbody {
+    display: block;
+  }
+
+  .nf-card thead {
+    display: none;
+  }
+
+  .nf-card tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 12px 10px;
+    border: 1px solid #e1e9e5;
+    border-radius: 12px;
+  }
+
+  .nf-card td {
+    border: 0;
+    padding: 10px;
+  }
+
+  .nf-card td:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #e1e9e5;
+  }
+
+  .nf-card td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: #7b8a83;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+}

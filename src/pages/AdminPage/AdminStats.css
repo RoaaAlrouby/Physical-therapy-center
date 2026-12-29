@@ -1,0 +1,521 @@
+.db {
+  display: grid;
+  gap: 14px;
+}
+.db-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.db-card {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #dce7df;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(18, 53, 43, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.db-card:hover {
+  border-color: #c8dcd0;
+  box-shadow: 0 12px 28px rgba(18, 53, 43, 0.06);
+}
+.ad-page .db h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #163a30;
+}
+.ad-page .db p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6d817a;
+}
+
+/* شريط الفلاتر (سليكت الجنس والفترة) */
+.db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 12px 18px;
+}
+.db-select-field {
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52665f;
+}
+.db-select-field select,
+.db-date-trigger {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #dce7df;
+  border-radius: 12px;
+  background: #f8fbf9;
+  color: #163a30;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.db-select-field select {
+  appearance: none;
+  padding: 0 14px 0 36px;
+  background: #f8fbf9
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23176c5c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat left 12px center;
+}
+.db-date-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  text-align: right;
+}
+.db-date-trigger i {
+  font-style: normal;
+  font-size: 15px;
+}
+.db-date-trigger:hover {
+  border-color: #176c5c;
+}
+.db-select-field select:focus,
+.db-date-trigger:focus {
+  outline: 0;
+  border-color: #176c5c;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(23, 108, 92, 0.1);
+}
+.db-reset {
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #cfdcd3;
+  border-radius: 12px;
+  background: #fff;
+  color: #163a30;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.db-reset:hover {
+  border-color: #176c5c;
+  background: #f1f7f3;
+}
+.db-scope-badge {
+  margin-right: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef5f1;
+  color: #176c5c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* شريط الـ KPIs (متناسق بدرجات الأخضر وبنفس الارتفاع) */
+.db-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+.db-kpi {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 136px;
+  height: 100%;
+  padding: 22px 20px;
+  border-top: 3px solid #176c5c;
+  background: linear-gradient(180deg, #fafdfb 0%, #ffffff 48%);
+}
+.db-kpi-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.db-kpi span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52665f;
+}
+.db-kpi strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #163a30;
+}
+.db-kpi strong.db-kpi-text {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.db-kpi small {
+  color: #6d817a;
+  font-size: 12px;
+}
+.db-kpi i {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: #e6f2eb;
+  color: #176c5c;
+}
+
+/* صف الرسوم البيانية */
+.db-charts-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.db-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef3ef;
+}
+.db-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.db-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eef5f1;
+  color: #176c5c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.db-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #dce7df;
+  border-radius: 10px;
+  background: #fff;
+  color: #163a30;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.db-export:hover:not(:disabled) {
+  border-color: #176c5c;
+  background: #f1f7f3;
+}
+.db-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #dce7df;
+  border-radius: 10px;
+  background: #f5f9f6;
+}
+.db-mode-switch button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #52665f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.db-mode-switch button.active {
+  background: #176c5c;
+  color: #fff;
+}
+
+.db-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.db-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Donut Chart */
+.db-donut {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.db-ring {
+  position: relative;
+  width: min(215px, 100%);
+  margin: 8px auto 14px;
+}
+.db-ring svg {
+  display: block;
+  width: 100%;
+  transform: rotate(-90deg);
+}
+.db-ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+.db-ring .track {
+  stroke: #edf2ee;
+}
+.db-ring circle.men {
+  stroke: #176c5c;
+}
+.db-ring circle.women {
+  stroke: #8cc4a8;
+}
+.db-ring div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.db-ring strong {
+  font-size: 34px;
+  line-height: 1.2;
+}
+.db-ring small {
+  color: #6d817a;
+  font-size: 13px;
+}
+.ad-page .db-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.db-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #edf2ee;
+  border-radius: 12px;
+  background: #f9fcfa;
+  font-size: 14px;
+}
+.db-legend li span {
+  flex: 1;
+  font-weight: 600;
+}
+.db-legend li b {
+  font-size: 15px;
+  color: #163a30;
+}
+.db-legend li small {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6f2eb;
+  color: #176c5c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.db-legend li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.db-legend li i.men {
+  background: #176c5c;
+}
+.db-legend li i.women {
+  background: #8cc4a8;
+}
+
+/* شبكة البار شارتس الأربعة (كلها بدرجات الأخضر) */
+.db-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.db-bar-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 370px;
+}
+.db-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0 12px;
+  border: 1px solid #dce7df;
+  border-radius: 12px;
+  background: #f8fbf9;
+  color: #6d817a;
+}
+.db-search input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #163a30;
+  font: inherit;
+  font-size: 13px;
+}
+.db-search:focus-within {
+  border-color: #176c5c;
+}
+.ad-page .db-bars {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+.ad-page .db-bars li {
+  display: grid;
+  grid-template-columns: 26px minmax(90px, 1.15fr) minmax(80px, 1.4fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 11px;
+  transition: background-color 0.15s ease;
+}
+.ad-page .db-bars li:hover {
+  background: #f6faf7;
+}
+.ad-page .db-bars li.is-top {
+  background: #f3f9f5;
+}
+.db-rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #eef5f1;
+  color: #52665f;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ad-page .db-bars li.is-top .db-rank {
+  background: #176c5c;
+  color: #fff;
+}
+.db-bar-name {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #163a30;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ad-page .db-bars li.is-top .db-bar-name {
+  font-weight: 700;
+}
+.db-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #edf2ee;
+  overflow: hidden;
+}
+.db-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #8cc4a8;
+  transition: width 0.25s ease;
+}
+.ad-page .db-bars li.is-top .db-bar-track i {
+  background: #176c5c;
+}
+.db-bar-num {
+  min-width: 28px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: #52665f;
+}
+.ad-page .db-bars li.is-top .db-bar-num {
+  color: #176c5c;
+}
+.db-empty {
+  padding: 24px 0;
+  text-align: center;
+  color: #6d817a;
+}
+.db-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #edf2ee;
+  color: #6d817a;
+  font-size: 12px;
+}
+.db-pager {
+  display: flex;
+  gap: 6px;
+}
+.db-pager button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dce7df;
+  border-radius: 9px;
+  background: #fff;
+  color: #163a30;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.db-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 1020px) {
+  .db-charts-row,
+  .db-bars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .db-kpis {
+    grid-template-columns: 1fr;
+  }
+  .db-select-field {
+    width: 100%;
+  }
+  .ad-page .db-bars li {
+    grid-template-columns: 24px minmax(0, 1fr) 70px auto;
+    gap: 8px;
+  }
+  .db-reset,
+  .db-scope-badge {
+    margin-right: 0;
+  }
+}

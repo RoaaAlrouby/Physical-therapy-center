@@ -1,0 +1,142 @@
+.dn-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.dn-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #dce7df;
+  border-radius: 14px;
+  font: inherit;
+  resize: vertical;
+}
+.dn-save {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 30px;
+  background: #176c5c;
+  color: #fff;
+  font-weight: 700;
+}
+.dn-save:disabled {
+  opacity: 0.5;
+}
+.dn-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dn-head small {
+  display: block;
+  color: #6d817a;
+  font-size: 12px;
+}
+.dn-icon {
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #176c5c;
+}
+.dn-icon.danger {
+  color: #a93d3d;
+}
+.dc-page .dn-text {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dr-button {
+  width: 100%;
+  background: #fff;
+  text-align: right;
+}
+.dr-upload {
+  display: inline-block;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.dr-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dr-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* التقرير وأيقونة المسح جوه نفس البوردر */
+.dc-page .dr-item {
+  justify-content: space-between;
+}
+.dr-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  text-decoration: none;
+}
+
+/* مودل تأكيد المسح */
+.cm-modal {
+  width: min(360px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  color: #163a30;
+}
+.cm-modal::backdrop {
+  background: rgba(22, 58, 48, 0.5);
+}
+.cm-body {
+  padding: 24px;
+  text-align: center;
+}
+.dc-page .cm-body p {
+  margin-top: 8px;
+  color: #6d817a;
+}
+.cm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.cm-actions button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #cfdcd3;
+  border-radius: 30px;
+  font-weight: 700;
+}
+.cm-cancel {
+  background: #fff;
+  color: #163a30;
+}
+.cm-actions .cm-delete {
+  border-color: #a93d3d;
+  background: #a93d3d;
+  color: #fff;
+}
+
+/* البيانات والتقارير والملاحظات بنفس الشكل */
+.dc-page .dc-card .dc-details > div,
+.dc-page .dc-card .dr-item,
+.dc-page .dc-card .dc-note {
+  background: #f5f9f6;
+  border: 0;
+  border-radius: 14px;
+}
+
+.dc-page .dc-card .dc-details dt {
+  color: #176c5c;
+  font-weight: 700;
+}

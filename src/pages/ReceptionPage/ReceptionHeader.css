@@ -1,0 +1,84 @@
+header.rh-top .rc-menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  header.rh-top {
+    direction: rtl;
+  }
+
+  header.rh-top .rc-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+  }
+
+  /* اللوجو والاسم أقصى اليمين */
+  header.rh-top .rc-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0;
+    text-align: right;
+  }
+
+  header.rh-top .rc-menu-btn {
+    display: grid;
+    place-items: center;
+    grid-column: 2;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+    background: #fff;
+    color: #163a30;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  header.rh-top nav,
+  header.rh-top .rc-actions {
+    display: none;
+  }
+
+  header.rh-top.menu-open nav,
+  header.rh-top.menu-open .rc-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* الروابط فوق */
+  header.rh-top.menu-open nav {
+    grid-row: 2;
+  }
+
+  /* تسجيل الخروج تحتها */
+  header.rh-top.menu-open .rc-actions {
+    grid-row: 3;
+    padding-top: 8px;
+    border-top: 1px solid #e1e9e2;
+  }
+
+  header.rh-top.menu-open nav button,
+  header.rh-top.menu-open .rc-actions button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(280px, 100%);
+    min-height: 44px;
+    margin: 0;
+    text-align: center;
+  }
+}

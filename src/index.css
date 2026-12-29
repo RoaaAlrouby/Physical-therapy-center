@@ -1,0 +1,34 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #183a38;
+  background: #f4f8f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: #183a38;
+}
+
+select option { padding: 10px 14px; background: #fff; color: #183a38; }
+
+@media (max-width: 520px) {
+  body {
+    min-height: 100dvh;
+  }
+}

@@ -1,0 +1,273 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f1f6f1;
+  color: #163a30;
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+.login-page * {
+  box-sizing: border-box;
+}
+.login-page h1,
+.login-page h2,
+.login-page p {
+  margin: 0;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.login-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: min(880px, 100%);
+  overflow: hidden;
+  border: 1px solid #dce7df;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(22, 58, 48, 0.14);
+}
+
+.login-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 48px 28px;
+  background: #163a30;
+  color: #fff;
+  text-align: center;
+}
+.login-side::after {
+  content: "";
+  position: absolute;
+  left: -110px;
+  bottom: -130px;
+  width: 340px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  box-shadow:
+    0 0 0 12px #163a30,
+    0 0 0 13px #ffffff30,
+    0 0 0 26px #163a30,
+    0 0 0 27px #ffffff24,
+    0 0 0 40px #163a30,
+    0 0 0 41px #ffffff18;
+  pointer-events: none;
+}
+.login-side > * {
+  position: relative;
+  z-index: 1;
+}
+.login-brand {
+  width: 170px;
+  height: 170px;
+  margin-bottom: 14px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.login-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.login-page .login-side h2 {
+  font-size: 30px;
+}
+.login-page .login-side p {
+  color: #dce8e1;
+}
+.login-side span {
+  margin-top: 18px;
+  padding: 7px 16px;
+  border: 1px solid #6f9484;
+  border-radius: 30px;
+  color: #e9f1b5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 44px;
+}
+.login-header {
+  margin-bottom: 28px;
+}
+.login-page .login-header h1 {
+  font-size: 32px;
+  line-height: 1.4;
+}
+.login-page .login-header p {
+  margin-top: 4px;
+  color: #6d817a;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.login-field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrap > svg {
+  position: absolute;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #6d817a;
+  stroke-width: 1.7;
+  pointer-events: none;
+}
+.login-page .input-wrap input {
+  width: 100%;
+  height: 54px;
+  padding: 0 44px 0 52px;
+  border: 1.5px solid #dce7df;
+  border-radius: 14px;
+  background: #fff;
+  color: #163a30;
+  font: inherit;
+  font-size: 15px;
+  direction: ltr;
+  text-align: left;
+  outline: 0;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.login-page .input-wrap input.email-input {
+  padding-left: 14px;
+}
+.login-page .input-wrap input::placeholder {
+  color: #9aaba3;
+  text-align: right;
+}
+.login-page .input-wrap input:focus {
+  border-color: #176c5c;
+  box-shadow: 0 0 0 3px rgba(23, 108, 92, 0.12);
+}
+.password-toggle {
+  position: absolute;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #176c5c;
+  cursor: pointer;
+}
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.login-page .login-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff1f1;
+  color: #a93d3d;
+  font-size: 14px;
+  font-weight: 700;
+}
+.login-button {
+  min-height: 54px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 30px;
+  background: #176c5c;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.login-button:hover:not(:disabled) {
+  background: #163a30;
+  transform: translateY(-1px);
+}
+.login-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+  .login-page {
+    padding: 12px;
+  }
+  .login-card {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+  .login-side {
+    padding: 28px 20px;
+  }
+  .login-brand {
+    width: 110px;
+    height: 110px;
+  }
+  .login-side span {
+    display: none;
+  }
+  .login-body {
+    padding: 30px 20px;
+  }
+}
+
+/* زرار دخول الفريق في فوتر صفحة الهبوط */
+.landing .footer-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 700;
+}
+.landing .footer-actions button {
+  padding: 8px 18px;
+  border: 1px solid #163a30;
+  border-radius: 30px;
+  background: transparent;
+  color: #163a30;
+  font: inherit;
+  cursor: pointer;
+}
