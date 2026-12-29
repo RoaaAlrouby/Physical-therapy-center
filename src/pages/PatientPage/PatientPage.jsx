@@ -57,6 +57,28 @@ const initialForm = {
   electrical_stimulation: "",
 };
 
+// صور الهاتف الملتقطة بالكاميرا قد تكون أكبر من حد الرفع في Storage.
+const prepareReportFile = (file) => {
+  if (!file.type.startsWith("image/") || file.size <= 4 * 1024 * 1024) return Promise.resolve(file);
+  return new Promise((resolve) => {
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    image.onload = () => {
+      const scale = Math.min(1, 1800 / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        URL.revokeObjectURL(url);
+        resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file);
+      }, "image/jpeg", 0.82);
+    };
+    image.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    image.src = url;
+  });
+};
+
 function PatientPage({ onLogout, onBack }) {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
@@ -180,13 +202,14 @@ function PatientPage({ onLogout, onBack }) {
     }
 
     const attachmentUrls = [];
-    for (const attachment of attachments) {
+    for (const originalAttachment of attachments) {
+      const attachment = await prepareReportFile(originalAttachment);
       const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${attachment.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`;
       const { error: uploadError } = await supabase.storage
         .from("patient-files")
         .upload(path, attachment);
       if (uploadError) {
-        setError(uploadError.message);
+        setError(`تعذر رفع التقرير «${originalAttachment.name}»: ${uploadError.message}`);
         return;
       }
       const { data: publicFile } = supabase.storage

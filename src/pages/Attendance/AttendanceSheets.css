@@ -686,7 +686,20 @@
 
 @media (max-width: 720px) {
   .attendance-wrap {
-    width: calc(100% - 32px);
+    width: 100%;
+    padding-inline: 16px;
+  }
+  .attendance-wrap .as-grid {
+    width: 100%;
+  }
+  .attendance-wrap .as-tabs-bar {
+    display: flex;
+    width: 100%;
+  }
+  .attendance-wrap .as-tabs-bar button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
   }
   .attendance-wrap .fu-hero::after {
     content: none;

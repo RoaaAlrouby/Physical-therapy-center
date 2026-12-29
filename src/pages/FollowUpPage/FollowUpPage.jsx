@@ -6,13 +6,39 @@ import SearchableDoctorSelect from "../SearchableDoctorSelect.jsx";
 
 const BED_TIME = 60000; // مدة تجريبية (دقيقة واحدة) — عدّليها لمدة الجلسة الفعلية بالملي ثانية
 const GROUPS = [
-  { key: "bed-women", type: "bed", gender: "women", label: "أسرّة السيدات", initial: 5 },
-  { key: "bed-men", type: "bed", gender: "men", label: "أسرّة الرجال", initial: 4 },
-  { key: "chair-women", type: "chair", gender: "women", label: "كراسي السيدات", initial: 2 },
-  { key: "chair-men", type: "chair", gender: "men", label: "كراسي الرجال", initial: 2 },
+  {
+    key: "bed-women",
+    type: "bed",
+    gender: "women",
+    label: "أسرّة السيدات",
+    initial: 5,
+  },
+  {
+    key: "bed-men",
+    type: "bed",
+    gender: "men",
+    label: "أسرّة الرجال",
+    initial: 4,
+  },
+  {
+    key: "chair-women",
+    type: "chair",
+    gender: "women",
+    label: "كراسي السيدات",
+    initial: 2,
+  },
+  {
+    key: "chair-men",
+    type: "chair",
+    gender: "men",
+    label: "كراسي الرجال",
+    initial: 2,
+  },
 ];
 const SEATS = { bed: "سرير", chair: "كرسي" };
-const INITIAL_COUNTS = Object.fromEntries(GROUPS.map((g) => [g.key, g.initial]));
+const INITIAL_COUNTS = Object.fromEntries(
+  GROUPS.map((g) => [g.key, g.initial]),
+);
 
 const num = (value) => Number(value || 0).toLocaleString("ar-EG");
 
@@ -31,6 +57,15 @@ const formatTime = (value) =>
   });
 
 // بيحسب لكل متابعة: أنهي سرير أو كرسي، وهتدخل امتى، وهتطلع امتى
+// نسخة احتياطية على الجهاز لو الحفظ في قاعدة البيانات فشل
+const readLocalSeats = () => {
+  try {
+    return JSON.parse(localStorage.getItem("seatCounts")) || {};
+  } catch {
+    return {};
+  }
+};
+
 function buildSchedule(sessions, counts) {
   const freeAt = {};
   GROUPS.forEach((g) => (freeAt[g.key] = Array(counts[g.key]).fill(0)));
@@ -72,7 +107,9 @@ const ICONS = {
     </>
   ),
   trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />,
-  chair: <path d="M7 12V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7M5 12h14v4H5zM7 16v5M17 16v5" />,
+  chair: (
+    <path d="M7 12V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7M5 12h14v4H5zM7 16v5M17 16v5" />
+  ),
   arrow: <path d="M19 12H5M11 6l-6 6 6 6" />,
 };
 
@@ -129,18 +166,11 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
   const loadQueue = useCallback(async () => {
     // عدد السراير والكراسي المتسجل
     const seats = await supabase.from("center_seats").select("key, total");
-    if (seats.data) {
-      const storedCounts = Object.fromEntries(
-        seats.data.map((r) => [r.key, r.total]),
-      );
-      setCounts({
-        ...INITIAL_COUNTS,
-        ...storedCounts,
-        // أسرّة السيدات تبدأ ولا تتجاوز 5، وأسرّة الرجال 4.
-        "bed-women": Math.min(Number(storedCounts["bed-women"]) || 5, 5),
-        "bed-men": Math.min(Number(storedCounts["bed-men"]) || 4, 4),
-      });
-    }
+    const storedCounts =
+      seats.error || !seats.data?.length
+        ? readLocalSeats()
+        : Object.fromEntries(seats.data.map((r) => [r.key, Number(r.total)]));
+    setCounts({ ...INITIAL_COUNTS, ...storedCounts });
     const { data: rows, error } = await supabase
       .from("follow_up_sessions")
       .select("*")
@@ -193,8 +223,7 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
           }
         });
       const sum = allPatientsRes.data.reduce((acc, p) => {
-        const total =
-          totalByPatient.get(p.id) || Number(p.sessions_count) || 0;
+        const total = totalByPatient.get(p.id) || Number(p.sessions_count) || 0;
         const done = doneByPatient.get(p.id) || 0;
         return acc + Math.max(total - done, 0);
       }, 0);
@@ -267,19 +296,30 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
     setMessage("");
   };
 
+  const [seatError, setSeatError] = useState("");
+
   const changeSeats = async (key, step) => {
+    setSeatError("");
     setRemoving(null);
     setAdding(key);
-    const maxBeds = key === "bed-women" ? 5 : 4;
-    const total = key.startsWith("bed-")
-      ? Math.min(maxBeds, Math.max(1, counts[key] + step))
-      : Math.max(1, counts[key] + step);
+    const total = Math.max(1, Number(counts[key] || 0) + step);
+    // حدّث الشاشة فورًا، ثم احفظ القيمة في Supabase.
+    setCounts((current) => ({ ...current, [key]: total }));
     const { error } = await supabase
       .from("center_seats")
-      .upsert({ key, total })
+      .upsert({ key, total }, { onConflict: "key" })
       .select("key");
-    if (error) setMessage(error.message);
-    else setCounts((current) => ({ ...current, [key]: total }));
+    if (error) {
+      try {
+        localStorage.setItem(
+          "seatCounts",
+          JSON.stringify({ ...counts, [key]: total }),
+        );
+      } catch {}
+      setSeatError(
+        `تم تغيير العدد على الشاشة، لكن لم يُحفظ في قاعدة البيانات: ${error.message}`,
+      );
+    }
     setAdding("");
   };
 
@@ -378,8 +418,8 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
             <span className="fu-eyebrow">● لوحة فريق المركز</span>
             <h1>متابعة الحالات</h1>
             <p>
-              تابع إشغال الأسرّة والكراسي، راجع قائمة الانتظار، وسجّل ملاحظات الجلسات من
-              مكان واحد.
+              تابع إشغال الأسرّة والكراسي، راجع قائمة الانتظار، وسجّل ملاحظات
+              الجلسات من مكان واحد.
             </p>
           </div>
           <span className="fu-date">
@@ -424,8 +464,8 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
             <div>
               <b>أسرّة متاحة</b>
               <p>
-                <strong>{num(totalBeds - inBeds.length)}</strong> جاهزة
-                لاستقبال الحالات
+                <strong>{num(totalBeds - inBeds.length)}</strong> جاهزة لاستقبال
+                الحالات
               </p>
             </div>
           </div>
@@ -449,6 +489,12 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
               متابعة الإشغال في أقسام السيدات والرجال. اختاري مكان مشغول لعرض
               تفاصيله.
             </p>
+
+            {seatError && (
+              <p className="fu-message" role="alert">
+                {seatError}
+              </p>
+            )}
 
             {queueLoading ? (
               <p className="fu-muted">جاري تحميل الحالات...</p>
@@ -492,8 +538,12 @@ export default function FollowUpPage({ onLogout, onBack, onCreatePatient }) {
                                 type="button"
                                 className="fu-delete"
                                 aria-label={`مسح ${SEATS[type]} ${index + 1}`}
-                                disabled={!!item || counts[key] <= 1 || adding === key}
-                                onClick={() => setRemoving({ key, type, label })}
+                                disabled={
+                                  !!item || counts[key] <= 1 || adding === key
+                                }
+                                onClick={() =>
+                                  setRemoving({ key, type, label })
+                                }
                               >
                                 <Icon name="trash" />
                               </button>

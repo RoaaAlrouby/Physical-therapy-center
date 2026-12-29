@@ -52,6 +52,20 @@ alter table public.follow_up_sessions enable row level security;
 create policy "authenticated users can manage follow ups" on public.follow_up_sessions for all to authenticated using (true) with check (true);
 create index profiles_role_idx on public.profiles (role);
 
+-- إعدادات عدد السراير والكراسي في صفحة المتابعة
+create table if not exists public.center_seats (
+  key text primary key,
+  total integer not null default 1 check (total >= 1)
+);
+alter table public.center_seats enable row level security;
+drop policy if exists "authenticated users can manage center seats" on public.center_seats;
+create policy "authenticated users can manage center seats"
+  on public.center_seats for all to authenticated
+  using (true) with check (true);
+insert into public.center_seats (key, total) values
+  ('bed-women', 5), ('bed-men', 4), ('chair-women', 2), ('chair-men', 2)
+on conflict (key) do nothing;
+
 alter table public.profiles enable row level security;
 alter table public.patients enable row level security;
 

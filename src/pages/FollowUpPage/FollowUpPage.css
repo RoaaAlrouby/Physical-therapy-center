@@ -2,6 +2,8 @@
 
 .fu-page {
   width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
   min-height: 100vh;
   padding-bottom: 48px;
   background: #f1f6f1;
@@ -34,6 +36,7 @@
 }
 .fu-wrap {
   width: min(1180px, calc(100% - 32px));
+  min-width: 0;
   margin: 0 auto;
 }
 .fu-icon {
@@ -482,12 +485,24 @@
   }
 }
 @media (max-width: 640px) {
+  .fu-wrap {
+    width: 100%;
+    padding-inline: 16px;
+  }
   .fu-stats,
   .fu-groups {
     grid-template-columns: 1fr;
   }
   .fu-hero {
+    width: 100%;
     padding: 28px 20px;
+  }
+  .fu-hero > div {
+    width: 100%;
+  }
+  .fu-date {
+    max-width: 100%;
+    white-space: normal;
   }
   .fu-hero::after {
     content: none;
